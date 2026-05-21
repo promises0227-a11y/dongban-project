@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>우리 반 감사 일기</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="login-shell" id="loginView" aria-labelledby="login-title">
+      <div class="login-card">
+        <p class="eyebrow">Class Login</p>
+        <h1 id="login-title">감사 일기 로그인</h1>
+        <p class="hero-text">자신의 계정을 선택해서 오늘의 감사 일기를 작성하세요.</p>
+        <div class="login-grid" id="loginGrid"></div>
+        <form class="teacher-password-panel" id="teacherPasswordForm" hidden>
+          <label class="field full">
+            <span>교사용 비밀번호</span>
+            <input id="teacherPasswordInput" type="password" autocomplete="current-password" placeholder="비밀번호 입력" />
+          </label>
+          <p class="password-error" id="teacherPasswordError" hidden>비밀번호가 올바르지 않습니다.</p>
+          <div class="form-actions">
+            <button type="submit" class="primary-button">교사로 로그인</button>
+            <button type="button" id="cancelTeacherLoginButton">취소</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <main class="app-shell" id="appView" hidden>
+      <nav class="account-bar" aria-label="현재 로그인 정보">
+        <strong id="currentUserLabel">-</strong>
+        <button type="button" id="logoutButton">로그아웃</button>
+      </nav>
+
+      <section class="hero" aria-labelledby="app-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Class Gratitude Journal</p>
+          <h1 id="app-title">우리 반 감사 일기</h1>
+          <p class="hero-text">동반 친구들과 학급 마스코트 사이다가 함께하는 감사 일기입니다.</p>
+          <div class="hero-stats" aria-label="감사 일기 통계">
+            <span>오늘 참여 <strong><span id="todayCount">0</span>/9</strong></span>
+            <span>이번 주 참여 <strong><span id="weekCount">0</span>/9</strong></span>
+            <span>전체 참여 <strong><span id="totalCount">0</span>/9</strong></span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="우리 반 학생들과 동반 마스코트 사이다">
+          <figure class="class-photo-card">
+            <img src="./assets/dongban-students.png" alt="우리 반 학생 9명의 얼굴 사진" />
+            <figcaption>동반 친구들</figcaption>
+          </figure>
+          <figure class="mascot-card">
+            <img src="./assets/saida-mascot.png" alt="동반 학급 마스코트 사이다" />
+            <figcaption>마스코트 사이다</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="topic-panel" aria-labelledby="topic-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Daily Topic</p>
+            <h2 id="topic-title">오늘의 감사 주제</h2>
+          </div>
+          <span id="topicDateLabel"></span>
+        </div>
+        <p class="topic-copy" id="dailyTopic"></p>
+        <div class="topic-editor">
+          <label class="field full">
+            <span>교사용 주제 수정</span>
+            <textarea id="topicInput" rows="3" maxlength="240"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="button" class="primary-button" id="saveTopicButton">주제 저장</button>
+            <button type="button" id="regenerateTopicButton">AI 주제 새로 추천</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="writer-panel" aria-labelledby="writer-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Write</p>
+            <h2 id="writer-title">평일 감사 기록</h2>
+          </div>
+          <span id="todayLabel"></span>
+        </div>
+
+        <form id="entryForm" class="entry-form">
+          <input type="hidden" id="editingId" />
+
+          <label class="field">
+            <span>작성자</span>
+            <select id="authorSelect" required></select>
+          </label>
+
+          <label class="field">
+            <span>날짜</span>
+            <input id="entryDate" type="date" required />
+          </label>
+
+          <fieldset class="mood-field">
+            <legend>오늘의 기분</legend>
+            <div class="mood-options" id="moodOptions">
+              <label class="mood-red"><input type="radio" name="mood" value="따뜻함" />따뜻함</label>
+              <label class="mood-red"><input type="radio" name="mood" value="다정함" />다정함</label>
+              <label class="mood-orange"><input type="radio" name="mood" value="용기" />용기</label>
+              <label class="mood-orange"><input type="radio" name="mood" value="든든함" />든든함</label>
+              <label class="mood-yellow"><input type="radio" name="mood" value="기쁨" />기쁨</label>
+              <label class="mood-yellow"><input type="radio" name="mood" value="유쾌함" />유쾌함</label>
+              <label class="mood-lime"><input type="radio" name="mood" value="기대됨" />기대됨</label>
+              <label class="mood-lime"><input type="radio" name="mood" value="상쾌함" />상쾌함</label>
+              <label class="mood-green"><input type="radio" name="mood" value="평온" checked />평온</label>
+              <label class="mood-green"><input type="radio" name="mood" value="안도감" />안도감</label>
+              <label class="mood-teal"><input type="radio" name="mood" value="감사" />감사</label>
+              <label class="mood-teal"><input type="radio" name="mood" value="소중함" />소중함</label>
+              <label class="mood-blue"><input type="radio" name="mood" value="편안함" />편안함</label>
+              <label class="mood-blue"><input type="radio" name="mood" value="홀가분함" />홀가분함</label>
+              <label class="mood-indigo"><input type="radio" name="mood" value="집중됨" />집중됨</label>
+              <label class="mood-indigo"><input type="radio" name="mood" value="궁금함" />궁금함</label>
+              <label class="mood-violet"><input type="radio" name="mood" value="뿌듯함" />뿌듯함</label>
+              <label class="mood-violet"><input type="radio" name="mood" value="만족함" />만족함</label>
+              <label class="mood-pink"><input type="radio" name="mood" value="설렘" />설렘</label>
+              <label class="mood-pink"><input type="radio" name="mood" value="반가움" />반가움</label>
+            </div>
+            <label class="custom-mood-field">
+              <span>직접 입력</span>
+              <input id="customMoodInput" type="text" maxlength="12" placeholder="다른 기분" />
+            </label>
+          </fieldset>
+
+          <div class="weekday-notice" id="weekdayNotice" hidden>감사 일기는 월요일부터 금요일까지만 작성할 수 있습니다.</div>
+
+          <label class="field full">
+            <span>오늘 주제에 대한 감사</span>
+            <textarea id="entryNote" rows="7" maxlength="900" required placeholder="오늘 주제를 읽고 학교, 선생님, 부모님께 고마웠던 작은 장면을 적어보세요."></textarea>
+          </label>
+
+          <label class="field full">
+            <span>태그</span>
+            <input id="entryTags" type="text" maxlength="80" placeholder="학교, 선생님, 부모님처럼 쉼표로 구분" />
+          </label>
+
+          <div class="form-actions">
+            <button class="primary-button" type="submit" id="saveButton">기록 저장</button>
+            <button type="button" id="newEntryButton">새 기록</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="journal-layout">
+        <aside class="sidebar" aria-labelledby="tools-title">
+          <div class="section-heading compact">
+            <h2 id="tools-title">관리</h2>
+          </div>
+          <label class="field full">
+            <span>검색</span>
+            <input id="searchInput" type="search" placeholder="내용, 주제, 작성자 검색" />
+          </label>
+          <label class="field full">
+            <span>작성자 필터</span>
+            <select id="authorFilter">
+              <option value="">전체 작성자</option>
+            </select>
+          </label>
+          <label class="field full">
+            <span>태그 필터</span>
+            <select id="tagFilter">
+              <option value="">전체 태그</option>
+            </select>
+          </label>
+
+          <div class="participation-panel">
+            <h3>선택한 날짜 학생 참여</h3>
+            <div class="participant-list" id="participantList"></div>
+          </div>
+
+          <div class="tool-buttons">
+            <button type="button" id="exportButton">내보내기</button>
+            <button type="button" id="importButton">가져오기</button>
+            <button type="button" class="danger-button" id="clearButton">전체 삭제</button>
+          </div>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </aside>
+
+        <section class="entries-panel" aria-labelledby="entries-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Archive</p>
+              <h2 id="entries-title">감사 기록</h2>
+            </div>
+            <span id="entryCountLabel">0개</span>
+          </div>
+          <div class="archive-tabs" role="tablist" aria-label="감사 기록 보기 방식">
+            <button type="button" class="tab-button active" id="myEntriesTab" role="tab" aria-selected="true">내 기록</button>
+            <button type="button" class="tab-button" id="studentEntriesTab" role="tab" aria-selected="false">전체 기록 모아보기</button>
+            <button type="button" class="tab-button" id="insightsTab" role="tab" aria-selected="false">참여와 호응</button>
+          </div>
+          <div class="entries-list" id="entriesList"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="entryTemplate">
+      <article class="entry-card">
+        <div class="entry-top">
+          <div>
+            <time class="entry-date"></time>
+            <div class="entry-meta">
+              <span class="entry-author"></span>
+              <span class="entry-mood"></span>
+            </div>
+          </div>
+          <div class="entry-actions">
+            <button type="button" class="edit-entry">수정</button>
+            <button type="button" class="delete-entry">삭제</button>
+          </div>
+        </div>
+        <p class="entry-topic"></p>
+        <p class="entry-note"></p>
+        <div class="tag-list"></div>
+        <div class="entry-response-bar">
+          <button type="button" class="like-button" aria-pressed="false">좋아요 <span class="like-count">0</span></button>
+        </div>
+        <section class="feedback-panel" aria-label="피드백">
+          <h3>피드백</h3>
+          <div class="feedback-list"></div>
+          <button type="button" class="feedback-open-button">피드백 작성</button>
+        </section>
+      </article>
+    </template>
+
+    <dialog class="feedback-dialog" id="feedbackDialog">
+      <form class="feedback-form" id="feedbackForm">
+        <input type="hidden" id="feedbackEntryId" />
+        <div class="dialog-heading">
+          <p class="eyebrow">Feedback</p>
+          <h2>피드백 작성</h2>
+        </div>
+        <label class="field full">
+          <span>따뜻한 피드백</span>
+          <textarea id="feedbackInput" rows="5" maxlength="260" placeholder="상대가 편안하게 받을 수 있는 피드백을 적어 주세요."></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="primary-button">피드백 저장</button>
+          <button type="button" id="cancelFeedbackButton">취소</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
